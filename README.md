@@ -40,7 +40,8 @@ Energy Savings (%) = ───────────────────�
 
 ## 🖥️ Dashboard Demo
 
-<img width="982" height="496" alt="Digital Twin Dashboard Preview" src="https://github.com" />
+<img width="982" height="496" alt="image" src="https://github.com/user-attachments/assets/cc0c572e-a8a7-4b3d-9738-8ef2da00cf52" />
+
 
 * **Real-Time Status**: Provides a live 3D/2D spatial layout tracking HVAC devices across multiple rooms.
 * **Visual States**: Dynamic colored glows immediately indicate active device operation.
