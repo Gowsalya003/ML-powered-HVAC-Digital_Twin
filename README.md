@@ -43,7 +43,7 @@ Energy Savings (%) = ───────────────────�
 <img width="982" height="496" alt="image" src="https://github.com/user-attachments/assets/cc0c572e-a8a7-4b3d-9738-8ef2da00cf52" />
 
 
-* **Real-Time Status**: Provides a live 3D/2D spatial layout tracking HVAC devices across multiple rooms.
+* **Real-Time Status**: Provides a live 2D spatial layout tracking HVAC devices across multiple rooms.
 * **Visual States**: Dynamic colored glows immediately indicate active device operation.
 * **Component Tags**: Floating contextual tags display exactly which hardware components are drawing power.
 
