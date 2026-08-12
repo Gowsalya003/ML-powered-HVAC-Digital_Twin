@@ -1,6 +1,8 @@
 import streamlit as st
 import streamlit.components.v1 as components
 import base64
+import pandas as pd
+import model
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from PIL import Image
@@ -23,19 +25,35 @@ if "last_inputs" not in st.session_state:
 # ---------------------------------------------------
 # ML MODEL FUNCTION
 # ---------------------------------------------------
-def load_ml_model():
-    X_train = np.array([
-        [0,20],[0,25],[1,22],[2,24],[5,28],[10,35],[2,30],[8,32]
-    ])
-    y_train = np.array([0.1,0.2,0.5,0.8,1.5,3.5,2.0,3.0])
-    model = LinearRegression()
-    model.fit(X_train,y_train)
-    return model
+model_ml = model.model
 
-model_ml = load_ml_model()
+
+# Model parameters
 intercept = model_ml.intercept_
-coeff_occ = model_ml.coef_[0]
-coeff_temp = model_ml.coef_[1]
+
+coeff_temp = model_ml.coef_[0]
+
+coeff_occ = model_ml.coef_[1]
+
+
+# ---------------------------------------------------
+# PREDICT BASELINE ENERGY
+# ---------------------------------------------------
+
+def predict_baseline_energy(o1, t1, o2, t2):
+
+    # Model input order:
+    # Outdoor Temperature, Occupancy
+
+    data = np.array([
+        [t1, o1],
+        [t2, o2]
+    ])
+
+    predictions = model_ml.predict(data)
+
+    return np.sum(predictions)
+
 
 def predict_baseline_energy(o1,t1,o2,t2):
     data=np.array([[o1,t1],[o2,t2]])
